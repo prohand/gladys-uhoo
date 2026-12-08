@@ -13,5 +13,20 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the uHoo integration, created from the Gladys JavaScript template.
+- uHoo cloud connection with the API key of a uHoo Premium account, and a "Test the connection" button.
+- One device per uHoo monitor of the account, with twelve readings: temperature, humidity, CO2, PM2.5, TVOC, carbon monoxide, air pressure, ozone, nitrogen dioxide, virus, mold and influenza indexes.
+- Configurable refresh interval (5 minutes by default) and alert thresholds for CO2, PM2.5, TVOC and carbon monoxide.
+- Scene triggers: air quality alert, air quality back to normal, monitor offline.
+- Scene actions: refresh the uHoo readings, get the air quality of a monitor.
+- Dashboard widget "uHoo air quality".
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- The example devices, weather provider, actions, scene entries and widget of the template.
 
 [Unreleased]: https://github.com/prohand/gladys-uhoo/commits/main

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2540"/>
+      <stop offset="1" stop-color="#0f4c5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3fd0c9" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3fd0c9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fd0c9"/>
+      <stop offset="0.5" stop-color="#7ee081"/>
+      <stop offset="1" stop-color="#f6c344"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Air flowing through the room -->
+  <g fill="none" stroke="#3fd0c9" stroke-linecap="round" opacity="0.25" stroke-width="6">
+    <path d="M-20 430 C 120 390, 220 470, 360 430 S 600 390, 820 440"/>
+    <path d="M-20 470 C 140 430, 250 510, 400 470 S 640 430, 820 480"/>
+  </g>
+
+  <!-- Pictogram: a round air monitor with its colored status ring -->
+  <g transform="translate(-50 0)">
+  <circle cx="230" cy="250" r="170" fill="url(#glow)"/>
+  <circle cx="230" cy="250" r="118" fill="#f4f7f9"/>
+  <circle cx="230" cy="250" r="118" fill="none" stroke="url(#ring)" stroke-width="14"/>
+  <circle cx="230" cy="250" r="88" fill="#e3eaef"/>
+  <!-- Sensor grille -->
+  <g fill="#9fb3c2">
+    <circle cx="200" cy="225" r="7"/>
+    <circle cx="230" cy="215" r="7"/>
+    <circle cx="260" cy="225" r="7"/>
+    <circle cx="190" cy="255" r="7"/>
+    <circle cx="230" cy="250" r="7"/>
+    <circle cx="270" cy="255" r="7"/>
+    <circle cx="205" cy="283" r="7"/>
+    <circle cx="255" cy="283" r="7"/>
+  </g>
+  <!-- Status light -->
+  <circle cx="230" cy="318" r="8" fill="#7ee081"/>
+  </g>
+
+  <!-- Particles in the air -->
+  <g fill="#f4f7f9">
+    <circle cx="360" cy="120" r="9" opacity="0.8"/>
+    <circle cx="372" cy="170" r="5" opacity="0.6"/>
+    <circle cx="330" cy="380" r="6" opacity="0.6"/>
+    <circle cx="740" cy="120" r="5" opacity="0.5"/>
+    <circle cx="85" cy="110" r="6" opacity="0.5"/>
+    <circle cx="70" cy="380" r="8" opacity="0.6"/>
+  </g>
+
+  <!-- Name -->
+  <text x="390" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="116" font-weight="bold" fill="#ffffff">uHoo</text>
+  <text x="396" y="318" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#bfe9e6">Indoor air quality</text>
+  <text x="396" y="352" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#8fb8c4">CO2 · PM2.5 · TVOC · Humidity</text>
+</svg>

@@ -26,6 +26,10 @@ once users can update.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration handles one secret: the uHoo API key, stored in the Gladys
+configuration and sent only to the uHoo cloud (`api.uhooinc.com`, HTTPS). It is
+never logged; a way to leak it is in scope.
+
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+the uHoo cloud and apps (report to uHoo).
