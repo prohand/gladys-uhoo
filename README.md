@@ -1,8 +1,6 @@
 # uHoo
 
-Capteurs de qualité de l'air uHoo
-
-_Intégration uHoo pour Gladys Assistant._
+uHoo air quality monitors in [Gladys Assistant](https://gladysassistant.com): temperature, humidity, CO2, PM2.5, TVOC, carbon monoxide, air pressure, ozone, nitrogen dioxide and uHoo's virus, mold and influenza indexes, read from the uHoo cloud (a uHoo Premium API key is required). Alerts on pollutant thresholds and offline monitors as scene triggers, scene actions and a dashboard widget.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

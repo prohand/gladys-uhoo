@@ -32,15 +32,18 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+src/uhoo.js                       uHoo cloud API client (token, device list, readings)
+src/devices/index.js              uHoo service: discovery, polling, scene triggers, refresh
+src/devices/airMonitor.js         the uHoo monitor device (features, external ids, states)
+src/alerts.js                     pollutant thresholds and alert transitions (pure)
+src/actions.js                    manifest action handlers (Configuration screen)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
+docs/en.md, fr.md, de.md, es.md   user documentation, re-hosted by Gladys (mandatory)
 test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+test/fakeUhoo.js                  in-memory uHoo account used by the tests (no network)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

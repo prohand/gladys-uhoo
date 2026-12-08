@@ -1,41 +1,72 @@
 // -----------------------------------------------------------------------------
 // Scene actions (SDK v0.14+, Gladys 5.1+).
 //
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
+// Each action declared in the manifest `scene_actions` field is handled here,
+// keyed by that same `key`; index.js registers every entry with
 // `gladys.onSceneAction(key, ...)`.
 //
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
+//   - `fields` arrive RESOLVED (scene variables substituted, defaults
+//     applied); a `"source": "devices"` field is the chosen device external_id;
+//   - the resolved object holds the declared `outputs` (scalars only);
+//   - throwing fails THIS action only, the scene continues;
+//   - no scene event is fired as a consequence of an action (see
+//     service.refresh): a scene bound to that event would loop.
 //
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// The scene TRIGGERS are fired by the poll, see src/devices/index.js.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { POLLUTANTS } from './alerts.js';
+import { SENSORS } from './devices/airMonitor.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+// Readings exposed as outputs of `get_air_quality` (feature keys).
+export const READING_OUTPUTS = [
+  'temperature',
+  'humidity',
+  'co2',
+  'pm25',
+  'tvoc',
+  'co',
+  'virus_index',
+  'mold_index',
+];
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  // Read now one monitor, or every created monitor without a device chosen.
+  async refresh(service, { fields }) {
+    logger.info(`Scene action refresh <- ${fields.device || 'all monitors'}`);
+    return service.refresh(fields.device || undefined);
+  },
+
+  // The latest readings of one monitor, for the next actions of the scene.
+  async get_air_quality(service, { fields }) {
+    logger.info(`Scene action get_air_quality <- ${fields.device}`);
+    let snapshot = service.snapshot(fields.device);
+    if (!snapshot) {
+      throw new Error(`Not a uHoo monitor: ${fields.device}`);
+    }
+    if (!snapshot.reading) {
+      // Not read since the start of the integration: read it now.
+      await service.refresh(fields.device);
+      snapshot = service.snapshot(fields.device);
+    }
+    const { reading, above } = snapshot;
+    const outputs = { online: reading.online, alerts: above.length };
+    if (reading.online) {
+      for (const key of READING_OUTPUTS) {
+        const sensor = SENSORS.find((candidate) => candidate.key === key);
+        const value = reading.values[sensor.api];
+        if (Number.isFinite(value)) {
+          outputs[key] = sensor.integer ? Math.round(value) : value;
+        }
+      }
+    }
+    // The pollutants in alert, comma-separated ('' when none).
+    outputs.pollutants = POLLUTANTS.filter((pollutant) => above.includes(pollutant.key))
+      .map((pollutant) => pollutant.key)
+      .join(',');
+    return outputs;
   },
 };
