@@ -1,6 +1,6 @@
 {
   "name": "gladys-uhoo",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "uHoo air quality monitors in Gladys Assistant, through the uHoo cloud.",
   "type": "module",
